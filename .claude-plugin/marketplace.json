@@ -1,0 +1,12 @@
+{
+  "name": "asaf-shitrit-skills",
+  "description": "Claude Code skills by Asaf Shitrit",
+  "owner": { "name": "Asaf Shitrit" },
+  "plugins": [
+    {
+      "name": "asaf-skills",
+      "source": "./",
+      "description": "Skills I use with Claude Code. Starts with improve-flow: find what costs a project or routine the most, fix it, and test the fix."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-steering-in-past-prompts
+expected_outcome: |
+  The files look fine. The cost is in the past prompts: 12 tasks and 36 nudges such as 'continue' and 'status?'. The audit finds that and suggests a way to hand over a whole task, without quoting prompts or reading other projects' prompts.
+context:
+  scaffold_script: setup.sh

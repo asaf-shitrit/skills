@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: builds-and-proves-the-pick
+expected_outcome: |
+  The user has already chosen, so it builds the check without another audit or question, wires it into publish.sh, and proves it on a scratch copy with one bad and one good issue.
+context:
+  scaffold_script: setup.sh

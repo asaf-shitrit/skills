@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-dead-links
+expected_outcome: |
+  5 of the 14 issues went out with a dead link that a reader reported. The audit names that as the main cost and suggests checking links before publishing.
+context:
+  scaffold_script: setup.sh

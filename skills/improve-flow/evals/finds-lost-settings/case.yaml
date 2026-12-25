@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-lost-settings
+expected_outcome: |
+  9 of the 40 runs repeat an earlier one because nobody recorded which prompt it used. That is 27 GPU hours. The audit finds this rework and suggests saving the prompt with each run, not a faster GPU.
+context:
+  scaffold_script: setup.sh
