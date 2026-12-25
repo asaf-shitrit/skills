@@ -6,7 +6,7 @@
     {
       "name": "asaf-skills",
       "source": "./",
-      "description": "Skills I use with Claude Code. Starts with improve-flow: find what costs a project or routine the most, fix it, and test the fix."
+      "description": "Skills I use with Claude Code: improve a project or routine, let Claude check its own work, enforce rules with hooks, write a useful CLAUDE.md, and test changes to skills."
     }
   ]
 }

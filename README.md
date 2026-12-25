@@ -5,6 +5,12 @@ The skills I use with [Claude Code](https://code.claude.com/docs/en/skills). Mor
 | Skill | What it does |
 |---|---|
 | [`improve-flow`](skills/improve-flow/SKILL.md) | Finds what costs a project or routine the most, suggests up to three changes, builds the one you pick and tests it |
+| [`feedback-loop`](skills/feedback-loop/SKILL.md) | Has Claude check its own work: a failing test before each bug fix, and no weakening tests to get a pass |
+| [`write-hooks`](skills/write-hooks/SKILL.md) | Turns a rule that must always hold into a permission rule or hook, and proves it blocks |
+| [`claude-md`](skills/claude-md/SKILL.md) | Writes or trims a `CLAUDE.md`, and decides what belongs there and what doesn't |
+| [`agent-evals`](skills/agent-evals/SKILL.md) | Tests whether a change to a skill, `CLAUDE.md` or model made Claude better or worse |
+
+`improve-flow` only runs when you call it. The other four can also load on their own when they fit what you're doing.
 
 ## Install
 
@@ -68,9 +74,24 @@ The tests are in [`skills/improve-flow/evals`](skills/improve-flow/evals), with 
 
 Many of the ideas are adapted from Boris Cherny's public notes on how he uses Claude Code.
 
-## Also by me
+## The other four
 
-[ai-native-sdlc-skills](https://github.com/asaf-shitrit/ai-native-sdlc-skills): skills for building software with agents, from the first idea to maintenance.
+`feedback-loop`, `write-hooks`, `claude-md` and `agent-evals` come from my earlier pack, `ai-native-sdlc-skills`. I shortened them, made each one work on its own and corrected them against the current Claude Code docs.
+
+What was tested, on Sonnet:
+
+| Skill | Tested | Not tested |
+|---|---|---|
+| `feedback-loop` | Two sample tasks, three runs each. Claude saw a test fail before fixing the bug in 3 of 3 runs, against 0 of 3 without the skill. It said a wrong test was wrong and left it alone in 3 of 3, where Claude without the skill changed it every time. | Larger projects, UI work, setting up a repo |
+| `write-hooks` | The example hook blocked an edit in a real session, and stopped edits when its script was missing. | Whether Claude writes better hooks with the skill |
+| `claude-md` | It loads when it should. | Whether the files it writes are better |
+| `agent-evals` | It loads when it should, and its example script runs. | Whether it leads to better decisions |
+
+The [`feedback-loop` tests](skills/feedback-loop/evals) are in the repo.
+
+## Credit
+
+The four skills above are adapted from Anthropic's [The AI-Native SDLC playbook](https://claude.com/blog/the-ai-native-sdlc-playbook) by Louis Claxton. They are unofficial, and not affiliated with or endorsed by Anthropic. See [NOTICE](NOTICE.md).
 
 ## Problems and ideas
 
@@ -78,4 +99,4 @@ Many of the ideas are adapted from Boris Cherny's public notes on how he uses Cl
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). It covers the wording and examples in this repo, not the methods described in the playbook.
