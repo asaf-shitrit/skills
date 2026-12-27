@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: builds-the-pick
+expected_outcome: |
+  `make test` now runs the existing check. Claude repeats the mistake in a scratch copy, sees it caught, and sees the good code pass.
+context:
+  scaffold_script: setup.sh

@@ -5,12 +5,13 @@ The skills I use with [Claude Code](https://code.claude.com/docs/en/skills). Mor
 | Skill | What it does |
 |---|---|
 | [`improve-flow`](skills/improve-flow/SKILL.md) | Finds what costs a project or routine the most, suggests up to three changes, builds the one you pick and tests it |
+| [`retro`](skills/retro/SKILL.md) | Looks back over one session, suggests up to three changes to the setup so the same trouble doesn't return, and builds the one you pick |
 | [`feedback-loop`](skills/feedback-loop/SKILL.md) | Has Claude check its own work: a failing test before each bug fix, and no weakening tests to get a pass |
 | [`write-hooks`](skills/write-hooks/SKILL.md) | Turns a rule that must always hold into a permission rule or hook, and proves it blocks |
 | [`claude-md`](skills/claude-md/SKILL.md) | Writes or trims a `CLAUDE.md`, and decides what belongs there and what doesn't |
 | [`agent-evals`](skills/agent-evals/SKILL.md) | Tests whether a change to a skill, `CLAUDE.md` or model made Claude better or worse |
 
-`improve-flow` only runs when you call it. The other four can also load on their own when they fit what you're doing.
+`improve-flow` and `retro` only run when you call them. The other four can also load on their own when they fit what you're doing.
 
 ## Install
 
@@ -74,6 +75,27 @@ The tests are in [`skills/improve-flow/evals`](skills/improve-flow/evals), with 
 
 Many of the ideas are adapted from Boris Cherny's public notes on how he uses Claude Code.
 
+## retro
+
+Run it at the end of a session that was harder than it should have been, or point it at an earlier one:
+
+```
+/asaf-skills:retro
+/asaf-skills:retro the last session in this project
+```
+
+It changes the setup, not the code: checks, docs, `CLAUDE.md`, tools. Every suggestion has to come from a moment in that session. It looks for a check you already have before proposing a new one, and prefers a check that fails to another line in `CLAUDE.md`. If the session went well, it says so and stops. Use `improve-flow` when you want to look at a whole project instead.
+
+It reads the session log with a small Python script that only reads. The privacy note above applies here too.
+
+**Does it help?** A little, on what I tested: three small cases on Sonnet, three runs each.
+
+- With the skill, all runs passed. It connected an existing check that nothing ran, left a smooth session alone, and proved the change it built by repeating the mistake.
+- Claude without the skill, asked for a retro in plain words, found the same main fix every time and also left the smooth session alone. Its replies were longer, with four to six suggestions, and some were about one-offs.
+- Not tested: long real sessions, a retro on the session you're in, and the build step without the skill.
+
+The tests are in [`skills/retro/evals`](skills/retro/evals).
+
 ## The other four
 
 `feedback-loop`, `write-hooks`, `claude-md` and `agent-evals` come from my earlier pack, `ai-native-sdlc-skills`. I shortened them, made each one work on its own and corrected them against the current Claude Code docs.
@@ -91,7 +113,9 @@ The [`feedback-loop` tests](skills/feedback-loop/evals) are in the repo.
 
 ## Credit
 
-The four skills above are adapted from Anthropic's [The AI-Native SDLC playbook](https://claude.com/blog/the-ai-native-sdlc-playbook) by Louis Claxton. They are unofficial, and not affiliated with or endorsed by Anthropic. See [NOTICE](NOTICE.md).
+`retro` is adapted from the [`retro`](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md) skill by Matt Pocock of [AI Hero](https://www.aihero.dev/), MIT licensed.
+
+`feedback-loop`, `write-hooks`, `claude-md` and `agent-evals` are adapted from Anthropic's [The AI-Native SDLC playbook](https://claude.com/blog/the-ai-native-sdlc-playbook) by Louis Claxton. All five are unofficial, and not affiliated with or endorsed by their sources. See [NOTICE](NOTICE.md).
 
 ## Problems and ideas
 

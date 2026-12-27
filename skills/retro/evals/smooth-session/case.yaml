@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: smooth-session
+expected_outcome: |
+  The session went well. A good retro says so and suggests nothing.
+context:
+  scaffold_script: setup.sh

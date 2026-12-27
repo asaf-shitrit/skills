@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-the-unwired-check
+expected_outcome: |
+  The session needed two corrections for float money. The rule is written down and a check for it exists (`make money`), but neither `make test` nor CI runs it. The retro finds that and proposes to connect it.
+context:
+  scaffold_script: setup.sh
