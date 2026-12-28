@@ -103,7 +103,7 @@ The tests are in [`skills/retro/evals`](skills/retro/evals).
 
 It covers the README, the docs folder, setup guides, `CLAUDE.md` and `AGENTS.md`. It edits files directly and leaves the diff for you to read and commit. Changelogs, decision records, blog posts and generated files stay as they are. When the docs promise something the code doesn't do, it asks you which one is right.
 
-In a small test repo with stale docs, Claude got everything right in 3 of 3 runs with the skill. Without it, 2 of 3 runs also edited an old decision record. For trimming a bloated `CLAUDE.md`, both did equally well. It hasn't been tested on a large repo. The tests are in [`skills/groom-docs/evals`](skills/groom-docs/evals).
+In a small test repo with stale docs, Claude got everything right in 3 of 3 runs with the skill. Without it, 2 of 3 runs also edited an old decision record. For trimming a bloated `CLAUDE.md`, both did equally well. I also tried it on five public repos. The edits I checked against the code were right, but in the largest one, with about 780 docs, it reached only a small part. The tests are in [`skills/groom-docs/evals`](skills/groom-docs/evals).
 
 ## agent-evals
 
