@@ -1,9 +1,4 @@
----
-name: claude-md
-description: Write, trim or fix a CLAUDE.md or AGENTS.md, and decide where a piece of project knowledge belongs. Use when creating or shortening one of these files, after running /init, when Claude repeats a mistake or ignores a written convention, or when choosing between CLAUDE.md, a path-scoped rule, a skill, a hook and the prompt.
----
-
-# Write down what Claude needs to know
+# CLAUDE.md and AGENTS.md
 
 `CLAUDE.md` is read at the start of every session, so each line costs attention in all of them. Keep what changes how Claude works here, and move or delete the rest.
 
@@ -71,7 +66,3 @@ Before you delete a rule you don't understand, ask: it may be there because of s
 - **When a change makes a line wrong**, fix the line in the same change.
 
 To see whether an edit helped, give the same task to a fresh session with and without it.
-
----
-
-*Adapted from the practices in Anthropic's [The AI-Native SDLC playbook](https://claude.com/blog/the-ai-native-sdlc-playbook) (Louis Claxton, August 2026). Unofficial: not affiliated with or endorsed by Anthropic. The wording and examples here are original.*

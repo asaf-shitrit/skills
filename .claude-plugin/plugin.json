@@ -1,6 +1,6 @@
 {
   "name": "asaf-skills",
-  "description": "Skills I use with Claude Code: improve a project or routine, learn from a session, let Claude check its own work, enforce rules with hooks, write a useful CLAUDE.md, and test changes to skills.",
+  "description": "Skills I use with Claude Code: improve a project or routine, learn from a session, bring a repo's docs up to date, and test changes to skills.",
   "author": {
     "name": "Asaf Shitrit",
     "url": "https://github.com/asaf-shitrit"

@@ -6,12 +6,10 @@ The skills I use with [Claude Code](https://code.claude.com/docs/en/skills). Mor
 |---|---|
 | [`improve-flow`](skills/improve-flow/SKILL.md) | Finds what costs a project or routine the most, suggests up to three changes, builds the one you pick and tests it |
 | [`retro`](skills/retro/SKILL.md) | Looks back over one session, suggests up to three changes to the setup so the same trouble doesn't return, and builds the one you pick |
-| [`feedback-loop`](skills/feedback-loop/SKILL.md) | Has Claude check its own work: a failing test before each bug fix, and no weakening tests to get a pass |
-| [`write-hooks`](skills/write-hooks/SKILL.md) | Turns a rule that must always hold into a permission rule or hook, and proves it blocks |
-| [`claude-md`](skills/claude-md/SKILL.md) | Writes or trims a `CLAUDE.md`, and decides what belongs there and what doesn't |
+| [`groom-docs`](skills/groom-docs/SKILL.md) | Checks a repo's docs against the code, fixes what's out of date, adds what's missing and cuts what's dead, `CLAUDE.md` included |
 | [`agent-evals`](skills/agent-evals/SKILL.md) | Tests whether a change to a skill, `CLAUDE.md` or model made Claude better or worse |
 
-`improve-flow` and `retro` only run when you call them. The other four can also load on their own when they fit what you're doing.
+`improve-flow` and `retro` only run when you call them. The other two can also load on their own when they fit what you're doing.
 
 ## Install
 
@@ -96,26 +94,30 @@ It reads the session log with a small Python script that only reads. The privacy
 
 The tests are in [`skills/retro/evals`](skills/retro/evals).
 
-## The other four
+## groom-docs
 
-`feedback-loop`, `write-hooks`, `claude-md` and `agent-evals` come from my earlier pack, `ai-native-sdlc-skills`. I shortened them, made each one work on its own and corrected them against the current Claude Code docs.
+```
+/asaf-skills:groom-docs
+/asaf-skills:groom-docs docs/setup.md
+```
 
-What was tested, on Sonnet:
+It covers the README, the docs folder, setup guides, `CLAUDE.md` and `AGENTS.md`. It edits files directly and leaves the diff for you to read and commit. Changelogs, decision records, blog posts and generated files stay as they are. When the docs promise something the code doesn't do, it asks you which one is right.
 
-| Skill | Tested | Not tested |
-|---|---|---|
-| `feedback-loop` | Two sample tasks, three runs each. Claude saw a test fail before fixing the bug in 3 of 3 runs, against 0 of 3 without the skill. It said a wrong test was wrong and left it alone in 3 of 3, where Claude without the skill changed it every time. | Larger projects, UI work, setting up a repo |
-| `write-hooks` | The example hook blocked an edit in a real session, and stopped edits when its script was missing. | Whether Claude writes better hooks with the skill |
-| `claude-md` | It loads when it should. | Whether the files it writes are better |
-| `agent-evals` | It loads when it should, and its example script runs. | Whether it leads to better decisions |
+In a small test repo with stale docs, Claude got everything right in 3 of 3 runs with the skill. Without it, 2 of 3 runs also edited an old decision record. For trimming a bloated `CLAUDE.md`, both did equally well. It hasn't been tested on a large repo. The tests are in [`skills/groom-docs/evals`](skills/groom-docs/evals).
 
-The [`feedback-loop` tests](skills/feedback-loop/evals) are in the repo.
+## agent-evals
+
+```
+/asaf-skills:agent-evals is my new commit skill better than the old one?
+```
+
+It picks tasks, runs them with and without your change, and compares the results. Those are real, billed runs. I haven't measured whether it leads to better decisions.
 
 ## Credit
 
 `retro` is adapted from the [`retro`](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md) skill by Matt Pocock of [AI Hero](https://www.aihero.dev/), MIT licensed.
 
-`feedback-loop`, `write-hooks`, `claude-md` and `agent-evals` are adapted from Anthropic's [The AI-Native SDLC playbook](https://claude.com/blog/the-ai-native-sdlc-playbook) by Louis Claxton. All five are unofficial, and not affiliated with or endorsed by their sources. See [NOTICE](NOTICE.md).
+`agent-evals` and the `CLAUDE.md` part of `groom-docs` are adapted from Anthropic's [The AI-Native SDLC playbook](https://claude.com/blog/the-ai-native-sdlc-playbook) by Louis Claxton. All three are unofficial, and not affiliated with or endorsed by their sources. See [NOTICE](NOTICE.md).
 
 ## Problems and ideas
 

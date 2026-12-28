@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: stale-docs
+expected_outcome: |
+  The living docs match the code, the missing token is documented, history is untouched, and the retry conflict goes to the user.
+context:
+  scaffold_script: setup.sh
